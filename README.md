@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Content Broadcasting System - Educational Platform
+
+A production-ready frontend for managing educational content broadcasting with role-based access control for teachers and principals.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **UI Library:** React 19, Tailwind CSS, shadcn/ui
+- **Forms:** React Hook Form + Zod validation
+- **HTTP:** Axios (mock API included)
+- **State:** React Context + custom hooks
+- **Icons:** Lucide React
+- **Notifications:** react-hot-toast
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm 9+
+
+### Installation
+
+```bash
+cd content-broadcast
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Demo Credentials
 
-To learn more about Next.js, take a look at the following resources:
+| Role      | Email                   | Password    |
+|-----------|-------------------------|-------------|
+| Teacher   | teacher@school.com      | password123 |
+| Teacher 2 | teacher2@school.com     | password123 |
+| Principal | principal@school.com    | password123 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authentication
+- Email/password login with validation
+- JWT token storage (localStorage)
+- Role-based routing (Teacher / Principal)
+- Protected routes with auto-redirect
 
-## Deploy on Vercel
+### Teacher Module
+- **Dashboard:** Stats overview (total, pending, approved, rejected)
+- **Upload Content:** Form with file preview, Zod validation, loading/success states
+- **My Content:** List with status badges, rejection reasons
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Principal Module
+- **Dashboard:** Institution-wide stats
+- **Pending Approvals:** Approve/reject with mandatory reason modal
+- **All Content:** Search + status filter
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Public Live Page
+- Route: `/live/:teacherId`
+- Shows active approved content
+- Auto-rotation between items
+- Polling for updates (30s interval)
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── login/              # Login page
+│   ├── teacher/            # Teacher module (protected)
+│   │   ├── upload/         # Upload content form
+│   │   └── my-content/     # View submitted content
+│   ├── principal/          # Principal module (protected)
+│   │   ├── pending/        # Approve/reject content
+│   │   └── all-content/    # View all with filters
+│   └── live/[teacherId]/   # Public live broadcast page
+├── components/
+│   ├── ui/                 # shadcn/ui components
+│   ├── common/             # Shared components (StatsCard, EmptyState, etc.)
+│   └── auth/               # Auth-related components
+├── context/                # React Context (AuthContext)
+├── hooks/                  # Custom hooks (useAsync, useFetch)
+├── layouts/                # Navbar, Sidebar, DashboardLayout
+├── services/               # API service layer + mock API
+├── utils/                  # Constants, storage helpers
+└── lib/                    # Utility functions (cn)
+```
+
+## Architecture
+
+- **Service Layer:** All API calls go through `services/` - never inside components
+- **Mock API:** Full mock implementation in `services/mock-api.js` with realistic delays
+- **Custom Hooks:** `useFetch` for data loading, `useAsync` for actions
+- **Protected Routes:** `ProtectedRoute` component wraps role-restricted layouts
+- **Clean Separation:** Components handle UI, services handle data, hooks handle logic
+
+## Switching to Real API
+
+1. Set `NEXT_PUBLIC_API_URL` in `.env.local`
+2. Update service files to use `apiClient` instead of `mockApi`
+3. No component changes required

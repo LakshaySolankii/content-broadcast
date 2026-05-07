@@ -1,0 +1,83 @@
+FRONTEND ARCHITECTURE NOTES
+============================
+
+1. ARCHITECTURE DECISIONS
+-------------------------
+- Next.js App Router used for file-based routing with layouts
+- Service layer pattern: All API calls isolated in services/ directory
+- Mock API with realistic delays simulates real backend behavior
+- Custom hooks (useFetch, useAsync) abstract data-fetching logic
+- shadcn/ui for consistent, accessible UI primitives
+- Functional components + hooks only (no class components)
+
+2. AUTH FLOW
+------------
+1. User visits any page → ProtectedRoute checks auth state
+2. If not authenticated → redirect to /login
+3. User submits credentials → mockApi.login() validates
+4. On success: token + user stored in localStorage + state
+5. AuthContext provides user/role info to all components
+6. Role-based redirect: teacher→/teacher, principal→/principal
+7. Logout clears storage + state, redirects to /login
+8. 401 API responses trigger automatic logout via axios interceptor
+
+3. ROLE-BASED ROUTING
+---------------------
+- /teacher/* routes: wrapped in ProtectedRoute with allowedRoles=["teacher"]
+- /principal/* routes: wrapped in ProtectedRoute with allowedRoles=["principal"]  
+- /live/:teacherId: public (no auth required)
+- /login: accessible to all, redirects authenticated users to their dashboard
+- Wrong role access → redirected to correct dashboard
+
+4. STATE MANAGEMENT APPROACH
+----------------------------
+- AuthContext: Global auth state (user, token, login/logout)
+- Component-local state for UI-specific state (modals, filters, form state)
+- useFetch hook: Encapsulates loading/error/data patterns
+- No prop drilling: Context for global state, hooks for data fetching
+- Zustand installed but not required at current scale (ready for future use)
+
+5. SERVICE LAYER DESIGN
+-----------------------
+- api-client.js: Axios instance with interceptors (auth header, 401 handling)
+- auth.service.js: Login, profile, logout endpoints
+- content.service.js: CRUD operations for content
+- approval.service.js: Approve/reject operations
+- mock-api.js: Full mock implementation (replace with real API by updating services)
+
+To switch from mock to real API:
+- Update service files to call api-client instead of mockApi
+- Set NEXT_PUBLIC_API_URL in .env.local
+- No component changes needed
+
+6. ASSUMPTIONS
+--------------
+- JWT token stored in localStorage (acceptable for educational platform)
+- File uploads are handled as multipart/form-data
+- "Active" content = approved + current time between startTime and endTime
+- Principal can see all teachers' content
+- Teachers can only see their own content
+- No refresh token mechanism (simplified for demo)
+- Single institution (no multi-tenancy)
+
+7. EDGE CASES HANDLED
+---------------------
+- Empty states: Custom EmptyState component with relevant messaging
+- Loading states: Skeleton loaders for tables and cards
+- API errors: ErrorState component with retry button
+- Invalid login: Server error message displayed inline
+- File validation: Type check (JPG/PNG/GIF) + size check (10MB max)
+- Form validation: Zod schemas with clear error messages
+- End time > Start time validation
+- Mandatory rejection reason (min 10 chars)
+- 401 responses trigger automatic logout
+- Mobile responsive with sidebar toggle
+
+8. PERFORMANCE CONSIDERATIONS
+-----------------------------
+- useCallback for stable function references
+- useMemo for expensive filters/computations
+- React.memo candidates: StatsCard, StatusBadge (pure display components)
+- Polling on live page only (not dashboard)
+- No unnecessary re-renders from context (auth state changes rarely)
+- shadcn/ui components are already optimized with proper composition
