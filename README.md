@@ -57,6 +57,7 @@ npm start
 - Role-based routing (Teacher / Principal)
 - Protected routes with auto-redirect
 
+
 ### Teacher Module
 - **Dashboard:** Stats overview (total, pending, approved, rejected)
 - **Upload Content:** Form with file preview, Zod validation, loading/success states
