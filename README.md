@@ -3,7 +3,6 @@
 A production-ready frontend for managing educational content broadcasting with role-based access control for teachers and principals.
 
 ## Tech Stack
-yes it is urgent
 
 - **Framework:** Next.js 16 (App Router)
 - **UI Library:** React 19, Tailwind CSS, shadcn/ui
