@@ -112,4 +112,4 @@ src/
 
 1. Set `NEXT_PUBLIC_API_URL` in `.env.local`
 2. Update service files to use `apiClient` instead of `mockApi`
-3. No component changes required
+3. No component required to changes
