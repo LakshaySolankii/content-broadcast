@@ -54,7 +54,7 @@ npm start
 ### Authentication
 - Email/password login with validation
 - JWT token storage (localStorage)
-- Role-based routing (Teacher / Principal)
+- Role-based routing (Teacher/Principal)
 - Protected routes with auto-redirect
 
 
