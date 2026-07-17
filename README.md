@@ -105,7 +105,7 @@ src/
 - **Service Layer:** All API calls go through `services/` - never inside components
 - **Mock API:** Full mock implementation in `services/mock-api.js` with realistic delays
 - **Custom Hooks:** `useFetch` for data loading, `useAsync` for actions
-- **Protected Routes:** `ProtectedRoute` component wraps role-restricted layouts
+- **Protected Routes:** `ProtectedRoute` component  wraps role-restricted layouts
 - **Clean Separation:** Components handle UI, services handle data, hooks handle logic
 
 ## Switching to Real API
