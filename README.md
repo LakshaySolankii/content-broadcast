@@ -45,7 +45,7 @@ npm start
 
 | Role      | Email                   | Password    |
 |-----------|-------------------------|-------------|
-| Teacher   | teacher@school.com      | password123 |
+| Teacher 1 | teacher1@school.com      | password123 |
 | Teacher 2 | teacher2@school.com     | password123 |
 | Principal | principal@school.com    | password123 |
 
