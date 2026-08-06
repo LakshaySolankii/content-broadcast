@@ -49,8 +49,6 @@ npm start
 | Teacher 2 | teacher2@school.com     | password123 |
 | Principal | principal@school.com    | password123 |
 
-## Features
-
 ### Authentication
 - Email/password login with validation
 - JWT token storage (localStorage)
